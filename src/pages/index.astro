@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Lemon from '../components/Lemon.astro';
+import Terminal from '../components/Terminal.astro';
+import PalettePicker from '../components/PalettePicker.astro';
+import Ports from '../components/Ports.astro';
+import palette from '../data/palette.json';
+---
+<Base
+  title="Limonluk — a sixteen-colour palette for terminals and editors"
+  description="Limonluk is a soft, dusky colour scheme with a dark (Gece) and light (Sabah) variant, where every ANSI colour matches its name. Adapted from Rosé Pine."
+>
+  <header class="site">
+    <div class="wrap row">
+      <a class="brand" href="/"><Lemon size={34} /> Limonluk</a>
+      <nav aria-label="Main">
+        <a href="#palette">Palette</a>
+        <a href="#ports">Ports</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/limonluk-theme">GitHub</a>
+      </nav>
+      <div class="seg mini" role="group" aria-label="Variant">
+        {palette.variants.map((v) => (
+          <button type="button" data-set-variant={v.id} aria-pressed="false">{v.name.replace('Limonluk ', '')}</button>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="copy">
+          <Lemon size={88} label="Limonluk logo: a lemon slice with six coloured segments" />
+          <h1>Limonluk</h1>
+          <p class="lede">A soft, dusky colour scheme for terminals and editors, where every one of the 16 ANSI colours is the colour its name says. <b>Gece</b> for the night, <b>Sabah</b> for the morning.</p>
+          <div class="cta">
+            <a class="btn primary" href="#ports">Find your app</a>
+            <a class="btn" href="#palette">Browse the palette</a>
+          </div>
+        </div>
+        <Terminal />
+      </div>
+    </section>
+
+    <section id="palette">
+      <div class="wrap">
+        <h2>The palette</h2>
+        <p class="lede">Four interface colours and sixteen ANSI colours per variant. Hues sit at their standard positions in OKLCH; every normal colour is readable as body text in both variants.</p>
+        <PalettePicker />
+      </div>
+    </section>
+
+    <section id="ports">
+      <div class="wrap">
+        <h2>Ports</h2>
+        <p class="lede">Each port lives in its own repository under <a href="https://github.com/limonluk-theme">limonluk-theme</a>, and most begin as an adaptation of the matching Rosé Pine port.</p>
+        <Ports />
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <h2>About the name</h2>
+          <p class="lede">A <i>limonluk</i> (literally “lemon house”) is an orangery: the glass garden rooms of late‑Ottoman Istanbul palaces, where citrus and flowers bloomed through the winter. The logo is a slice of what grew inside.</p>
+        </div>
+        <div class="credit-box">
+          <h2>Built on Rosé Pine</h2>
+          <p class="lede">Limonluk would not exist without <a href="https://rosepinetheme.com">Rosé Pine</a>. Its neutrals, its soft character, and much of its ecosystem of ports are the foundation this project adapts, and each port credits the Rosé Pine repository it comes from. If you like Limonluk, please star and support <a href="https://github.com/rose-pine">the Rosé Pine project</a> too.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap row">
+      <span class="brand small"><Lemon size={22} /> Limonluk</span>
+      <span class="muted">Released under the MIT licence. Adapted from <a href="https://rosepinetheme.com">Rosé Pine</a>.</span>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; min-height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font: 600 21px Fraunces, serif; color: var(--foreground); text-decoration: none; }
+  .brand:hover { color: var(--foreground); }
+  nav { display: flex; gap: 20px; margin-left: auto; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 10px 0; }
+  nav a:hover { color: var(--foreground); }
+  .mini button { min-height: 36px; padding: 0 12px; font-size: 13px; }
+  .hero { padding-top: clamp(48px, 7vw, 88px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { font-size: clamp(56px, 9vw, 96px); margin-top: 18px; }
+  .hero .lede { font-size: 20px; }
+  .hero .lede b { color: var(--foreground); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  @media (max-width: 800px) { .about { grid-template-columns: minmax(0, 1fr); } }
+  .about h2 { font-size: clamp(28px, 3.4vw, 38px); }
+  .credit-box { padding: 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+  footer { border-top: 1px solid var(--line); padding: 20px 0; font-size: 14px; }
+  footer .row { justify-content: space-between; }
+  .small { font-size: 16px; }
+  @media (max-width: 640px) { nav { order: 3; width: 100%; margin-left: 0; gap: 16px; } .site .row { gap: 10px 16px; padding-bottom: 6px; } .mini { margin-left: auto; } }
+</style>

@@ -1,0 +1,30 @@
+---
+// A sample session coloured entirely with the ANSI slots, so it shows the palette in use.
+const S = (n: number, t: string, bold = false) =>
+  `<span style="color:var(--c${n})${bold ? ';font-weight:700' : ''}">${t}</span>`;
+const lines = [
+  `${S(2, '❯', true)} ${S(4, '~/src/infra', true)} ${S(5, ' main')} ${S(3, '!2 ?1')}`,
+  `${S(2, '❯', true)} git status -s`,
+  ` ${S(1, 'M')} hosts/kocaeli.nix`,
+  `${S(1, '??')} themes/limonluk.nix`,
+  `${S(2, '❯', true)} eza -l themes/`,
+  `${S(4, 'd', true)}${S(3, 'rw')}${S(1, 'x')}${S(8, 'r-x')} ${S(10, '4.1k', true)} ${S(4, 'Dec 14')} ${S(12, 'gece/', true)}`,
+  `${S(8, '.')}${S(3, 'rw')}${S(8, '-r--')} ${S(10, '1.2k', true)} ${S(4, 'Dec 14')} ${S(6, 'palette.json')}`,
+  `${S(2, '❯', true)} nixos-rebuild build --flake .#istanbul ${S(8, '# comment')}`,
+  `${S(6, 'building')} '/nix/store/…-nixos-system.drv'...`,
+  `${S(3, 'warning:', true)} Git tree is dirty`,
+  `${S(1, 'error:', true)} attribute ${S(13, "'colours'")} missing`,
+  `       ${S(8, 'at')} ${S(12, 'modules/terminal.nix:14:5', true)}`,
+  `${S(2, '✔', true)} ${S(10, 'done in 3.2s', true)}  ${S(9, 'red')} ${S(11, 'yellow')} ${S(14, 'cyan')} ${S(13, 'magenta')}`,
+].join('\n');
+---
+<figure class="term" aria-label="Sample terminal session in Limonluk colours">
+  <div class="bar" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c3)"></i><i style="background:var(--c2)"></i></div>
+  <pre set:html={lines}></pre>
+</figure>
+<style>
+  .term { margin: 0; border-radius: 16px; overflow: hidden; background: var(--background); border: 1px solid var(--line); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .35); }
+  .bar { display: flex; gap: 8px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; }
+  pre { margin: 0; padding: 18px 20px 22px; font: 13.5px/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; color: var(--foreground); }
+</style>

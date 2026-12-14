@@ -1,0 +1,23 @@
+---
+// The Limonluk mark, drawn with the live palette so it follows the variant.
+interface Props { size?: number; label?: string }
+const { size = 40, label } = Astro.props;
+const segs = [
+  ['--c1', 'M266.5 106.4 A150 150 0 0 1 380.4 172.1 L280.9 239.2 A30 30 0 0 0 258.1 226.1 Z'],
+  ['--c3', 'M390.8 190.2 A150 150 0 0 1 390.8 321.8 L283.0 269.2 A30 30 0 0 0 283.0 242.8 Z'],
+  ['--c2', 'M380.4 339.9 A150 150 0 0 1 266.5 405.6 L258.1 285.9 A30 30 0 0 0 280.9 272.8 Z'],
+  ['--c6', 'M245.5 405.6 A150 150 0 0 1 131.6 339.9 L231.1 272.8 A30 30 0 0 0 253.9 285.9 Z'],
+  ['--c4', 'M121.2 321.8 A150 150 0 0 1 121.2 190.2 L229.0 242.8 A30 30 0 0 0 229.0 269.2 Z'],
+  ['--c5', 'M131.6 172.1 A150 150 0 0 1 245.5 106.4 L253.9 226.1 A30 30 0 0 0 231.1 239.2 Z'],
+];
+---
+<svg width={size} height={size} viewBox="60 60 392 392" class="lemon" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <circle cx="256" cy="256" r="196" fill="var(--c3)" />
+  <circle cx="256" cy="256" r="178" class="pith" />
+  {segs.map(([v, d]) => <path d={d} fill={`var(${v})`} />)}
+  <circle cx="256" cy="256" r="14" fill="var(--c3)" />
+</svg>
+<style>
+  .pith { fill: var(--c0); }
+  :global([data-variant="sabah"]) .pith { fill: var(--c15); }
+</style>

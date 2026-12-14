@@ -1,0 +1,54 @@
+---
+import palette from '../data/palette.json';
+import '../styles/global.css';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+
+// Site-only tones that sit between the palette's own colours.
+const extra: Record<string, Record<string, string>> = {
+  gece: { surface: '#1f1d2e', overlay: '#26233a', line: '#2f2c45', muted: '#a09cba' },
+  sabah: { surface: '#fffaf3', overlay: '#f2e9e1', line: '#e4dbd3', muted: '#686385' },
+};
+
+const css = palette.variants
+  .map((v) => {
+    const vars = [
+      ...v.special.map((s) => `--${s.role}:${s.hex}`),
+      ...v.ansi.map((a) => `--c${a.index}:${a.hex}`),
+      ...Object.entries(extra[v.id]).map(([k, val]) => `--${k}:${val}`),
+      `color-scheme:${v.scheme}`,
+    ].join(';');
+    return `:root[data-variant="${v.id}"]{${vars}}`;
+  })
+  .join('\n');
+---
+<!doctype html>
+<html lang="en" data-variant="gece">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/icon-gece.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap"
+    />
+    <style is:global set:html={css}></style>
+    <script is:inline>
+      // Pick the variant before first paint: saved choice, else the OS setting.
+      (() => {
+        let v = null;
+        try { v = localStorage.getItem('limonluk-variant'); } catch {}
+        if (v !== 'gece' && v !== 'sabah') v = matchMedia('(prefers-color-scheme: light)').matches ? 'sabah' : 'gece';
+        document.documentElement.dataset.variant = v;
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
